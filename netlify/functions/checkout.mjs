@@ -5,6 +5,7 @@ import { APP, stripe, priceId, siteUrl, json, fail, PayError } from '../lib/pay.
 export default async (req) => {
   try {
     if (req.method !== 'POST') throw new PayError('method_not_allowed', 405);
+    if (String(process.env.SALES_OPEN || '').trim().toLowerCase() !== 'true') throw new PayError('sales_closed', 403);
     const lang = new URL(req.url).searchParams.get('lang') === 'en' ? 'en' : 'fi';
     const base = siteUrl(req);
     const session = await stripe('/checkout/sessions', {
