@@ -504,7 +504,7 @@ document.getElementById('fi')?.addEventListener('click',()=>setTimeout(update,0)
    +'<details><summary>'+(e?'Already bought? Restore purchase':'Ostitko jo? Palauta ostos')+'</summary><label>'+(e?'Email used at checkout':'Ostossa käyttämäsi sähköposti')+'<input type="email" data-kp-email autocomplete="email" inputmode="email"></label><button type="button" class="lb-restore-btn" data-kp-restore'+(busy?' disabled':'')+'>'+(e?'Restore purchase':'Palauta ostos')+'</button></details>'
    +(msg?'<p class="lb-pay-msg" role="status">'+esc(msg)+'</p>':'');
  }
- function unlocked(){proOpen=true;thanks=true;msg='';gate.hidden=false;render();gate.scrollIntoView({block:'nearest',behavior:'smooth'});}
+ function unlocked(){proOpen=true;thanks=true;msg='';gate.hidden=false;render();const e=en();const t=document.createElement('div');t.setAttribute('role','status');t.textContent=e?'✅ Thank you! Dilumero Pro is now open.':'✅ Kiitos! Dilumero Pro on nyt käytössä.';t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#1f6f5c;color:#fff;font-weight:800;font-size:16px;padding:14px 18px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center';document.body.appendChild(t);setTimeout(()=>t.remove(),7000);gate.scrollIntoView({block:'center',behavior:'smooth'});}
  gate.addEventListener('click',function(ev){
   const e=en();
   if(ev.target.closest('[data-kp-buy]')&&!busy){busy=true;msg=e?'Opening payment…':'Avataan maksua…';render();
